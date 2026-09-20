@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Dr. Anya Sharma",
+    "specialty": "Dermatologist",
+    "location": "New Delhi, India",
+    "phone": "+91 98765 43210",
+    "email": "dr.sharma@example.com",
+    "image_filename": "doctor1.jpg"
+  },
+  {
+    "name": "Dr. Rajesh Kumar",
+    "specialty": "Dermatologist",
+    "location": "Mumbai, India",
+    "phone": "+91 91234 56789",
+    "email": "dr.kumar@example.com",
+    "image_filename": "doctor2.jpg"
+  },
+  {
+    "name": "Dr. Priya Singh",
+    "specialty": "Cosmetic Dermatologist",
+    "location": "Bangalore, India",
+    "phone": "+91 99887 76655",
+    "email": "dr.singh@example.com",
+    "image_filename": "doctor3.jpg"
+  }
+]

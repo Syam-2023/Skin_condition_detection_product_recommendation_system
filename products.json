@@ -1,0 +1,74 @@
+{
+  "akiec": [
+    {"name": "Neutrogena Clear Face Sunscreen SPF 55", "description": "Lightweight, oil-free sunscreen to prevent sun damage.", "link": "https://example.com/neutrogena-sunscreen"},
+    {"name": "La Roche-Posay Anthelios Melt-in Sunscreen", "description": "Dermatologist-recommended broad-spectrum SPF 60.", "link": "https://example.com/laroche-posay-sunscreen"},
+    {"name": "CeraVe AM Facial Moisturizing Lotion SPF 30", "description": "Daily moisturizer with sun protection.", "link": "https://example.com/cerave-am"},
+    {"name": "EltaMD UV Clear Facial Sunscreen SPF 46", "description": "Formulated for sensitive skin, great for post-procedure care.", "link": "https://example.com/eltamd"},
+    {"name": "Vanicream Daily Facial Moisturizer", "description": "Gentle, non-comedogenic moisturizer for sensitive skin.", "link": "https://example.com/vanicream"},
+    {"name": "ISDIN Eryfotona Actinica SPF 50+", "description": "Contains DNA Repairsomes to help repair existing sun damage.", "link": "https://example.com/isdin"},
+    {"name": "SkinCeuticals C E Ferulic Serum", "description": "Antioxidant serum to protect skin and improve signs of aging.", "link": "https://example.com/skinceuticals"},
+    {"name": "Aveeno Positively Radiant Daily Moisturizer", "description": "Soy complex helps even skin tone and texture.", "link": "https://example.com/aveeno"},
+    {"name": "Bioderma Photoderm Max SPF 50+", "description": "High-protection sunscreen for all skin types.", "link": "https://example.com/bioderma"},
+    {"name": "Olay Regenerist Micro-Sculpting Cream", "description": "Moisturizer with amino-peptides for skin firming.", "link": "https://example.com/olay"}
+  ],
+  "bcc": [
+    {"name": "Topical 5-FU Cream", "description": "Prescription topical chemotherapy for treating superficial BCC.", "link": "https://example.com/5fu-cream"},
+    {"name": "Imiquimod Cream", "description": "An immune response modifier for BCC treatment.", "link": "https://example.com/imiquimod"},
+    {"name": "Photodynamic Therapy (PDT) agent", "description": "Light-activated drug for non-invasive treatment.", "link": "https://example.com/pdt-agent"},
+    {"name": "Silvadene Cream", "description": "Topical cream to aid in the healing of surgical sites.", "link": "https://example.com/silvadene"},
+    {"name": "Biocorneum Scar Treatment", "description": "Silicone scar gel to help minimize the appearance of post-surgical scars.", "link": "https://example.com/biocorneum"},
+    {"name": "Polysporin", "description": "Topical antibiotic ointment to prevent infection on open wounds.", "link": "https://example.com/polysporin"},
+    {"name": "CeraVe Healing Ointment", "description": "Protective ointment to soothe and restore skin barriers.", "link": "https://example.com/cerave-ointment"},
+    {"name": "Aquaphor Healing Ointment", "description": "Multi-purpose ointment to protect and heal damaged skin.", "link": "https://example.com/aquaphor"},
+    {"name": "Neosporin Original Ointment", "description": "Antibiotic ointment to prevent infection.", "link": "https://example.com/neosporin"},
+    {"name": "EltaMD Skin Recovery Light Moisturizer", "description": "For compromised or post-procedure skin.", "link": "https://example.com/eltamd-recovery"}
+  ],
+  "bkl": [
+    {"name": "CosRx AHA/BHA Clarifying Treatment Toner", "description": "Exfoliating toner to help remove dead skin cells.", "link": "https://example.com/cosrx-toner"},
+    {"name": "The Ordinary Glycolic Acid 7% Toning Solution", "description": "Improves skin radiance and clarity.", "link": "https://example.com/ordinary-glycolic"},
+    {"name": "CeraVe Renewing SA Cleanser", "description": "Salicylic acid cleanser to exfoliate and soften.", "link": "https://example.com/cerave-sa"},
+    {"name": "Paula's Choice 2% BHA Liquid Exfoliant", "description": "Smooths and unclogs pores.", "link": "https://example.com/paulas-choice"},
+    {"name": "Differin Adapalene Gel 0.1%", "description": "Topical retinoid to treat and prevent blemishes.", "link": "https://example.com/differin"},
+    {"name": "La Roche-Posay Effaclar Medicated Gel Cleanser", "description": "Salicylic acid cleanser to target blemishes.", "link": "https://example.com/laroche-posay-cleanser"},
+    {"name": "SkinCeuticals Blemish + Age Defense Serum", "description": "Combats acne and signs of aging.", "link": "https://example.com/skinceuticals-blemish"},
+    {"name": "Murad Clarifying Cleanser", "description": "With salicylic acid to clear and prevent breakouts.", "link": "https://example.com/murad-cleanser"},
+    {"name": "Clean & Clear Advantage Acne Spot Treatment", "description": "Spot treatment with salicylic acid.", "link": "https://example.com/clean-clear"},
+    {"name": "Mario Badescu Drying Lotion", "description": "Spot treatment to dry up surface blemishes.", "link": "https://example.com/mario-badescu"}
+  ],
+  "df": [
+    {"name": "Topical Corticosteroid Cream", "description": "Prescription cream to reduce inflammation and itching.", "link": "https://example.com/corticosteroid"},
+    {"name": "Eucerin Skin Calming Itch Relief Treatment", "description": "Relieves itching and irritation.", "link": "https://example.com/eucerin"},
+    {"name": "Aveeno Eczema Therapy Daily Moisturizing Cream", "description": "Soothing cream with colloidal oatmeal.", "link": "https://example.com/aveeno-eczema"},
+    {"name": "CeraVe Itch Relief Moisturizing Lotion", "description": "Contains pramoxine hydrochloride to soothe itching.", "link": "https://example.com/cerave-itch"},
+    {"name": "Sarna Sensitive Skin Lotion", "description": "External analgesic for itch relief.", "link": "https://example.com/sarna"},
+    {"name": "Cetaphil Restoraderm Eczema Calming Body Moisturizer", "description": "Hypoallergenic moisturizer for dry, itchy skin.", "link": "https://example.com/cetaphil-eczema"},
+    {"name": "Cortizone 10 Maximum Strength", "description": "Hydrocortisone anti-itch cream.", "link": "https://example.com/cortizone"},
+    {"name": "Palmer's Cocoa Butter Formula", "description": "Moisturizes and soothes skin.", "link": "https://example.com/palmers"},
+    {"name": "Gold Bond Ultimate Healing Skin Therapy Lotion", "description": "Intense hydration for dry, rough skin.", "link": "https://example.com/goldbond"},
+    {"name": "Vaseline All-Over Body Balm Stick", "description": "Easy-to-apply moisture for dry spots.", "link": "https://example.com/vaseline"}
+  ],
+  "nv": [
+    {"name": "Supergoop! Unseen Sunscreen SPF 40", "description": "Invisible, weightless SPF for daily use.", "link": "https://example.com/supergoop"},
+    {"name": "Blue Lizard Sensitive Mineral Sunscreen SPF 50+", "description": "Mineral-based sunscreen for full sun protection.", "link": "https://example.com/bluelizard"},
+    {"name": "Coppertone Sport Sunscreen SPF 50", "description": "Water-resistant sunscreen for active lifestyles.", "link": "https://example.com/coppertone"},
+    {"name": "Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 45", "description": "Lightweight and non-greasy, absorbs quickly.", "link": "https://example.com/neutrogena-ultrasheer"},
+    {"name": "Shiseido Ultimate Sun Protector Lotion SPF 50+", "description": "Goes on clear and is water-resistant.", "link": "https://example.com/shiseido"},
+    {"name": "ISDIN Eryfotona Actinica SPF 50+", "description": "Contains DNA Repairsomes for existing sun damage.", "link": "https://example.com/isdin-sunscreen"},
+    {"name": "Sun Bum Original Sunscreen Lotion SPF 50", "description": "Broad-spectrum, water-resistant, and reef friendly.", "link": "https://example.com/sunbum"},
+    {"name": "Aveeno Protect + Hydrate Sunscreen SPF 60", "description": "Hydrating formula for all-day moisture.", "link": "https://example.com/aveeno-sunscreen"},
+    {"name": "Banana Boat Sport Sunscreen SPF 50+", "description": "High-endurance sunscreen for outdoor activities.", "link": "https://example.com/bananaboat"},
+    {"name": "Kiehl's Super Fluid Daily UV Defense", "description": "Lightweight, non-comedogenic sunscreen.", "link": "https://example.com/kiehls"}
+  ],
+  "vasc": [
+    {"name": "The Ordinary Niacinamide 10% + Zinc 1%", "description": "Helps reduce the appearance of skin congestion.", "link": "https://example.com/ordinary-niacinamide"},
+    {"name": "First Aid Beauty Ultra Repair Cream", "description": "Intense hydration for dry, distressed skin.", "link": "https://example.com/fab-cream"},
+    {"name": "Avene Antirougeurs FORT Relief Concentrate", "description": "Helps reduce the appearance of redness.", "link": "https://example.com/avene-antirougeurs"},
+    {"name": "Paula's Choice Calm Redness Relief Toner", "description": "Soothes skin and reduces redness.", "link": "https://example.com/paulas-choice-calm"},
+    {"name": "La Roche-Posay Rosaliac AR Intense", "description": "Serum to target visible redness.", "link": "https://example.com/laroche-posay-rosaliac"},
+    {"name": "SkinCeuticals Phyto Corrective Gel", "description": "Calming, hydrating gel serum.", "link": "https://example.com/skinceuticals-phyto"},
+    {"name": "Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment", "description": "Corrects redness and protects skin.", "link": "https://example.com/drjart"},
+    {"name": "Dermalogica UltraCalming Serum Concentrate", "description": "Helps soothe and calm irritated skin.", "link": "https://example.com/dermalogica"},
+    {"name": "Tower 28 SOS Daily Rescue Facial Spray", "description": "Soothing spray to calm skin and reduce redness.", "link": "https://example.com/tower28"},
+    {"name": "Eucerin Redness Relief Night Cream", "description": "Moisturizer that soothes and visibly reduces redness.", "link": "https://example.com/eucerin-redness"}
+  ]
+}
