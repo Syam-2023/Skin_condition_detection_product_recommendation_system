@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Condition Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #141414;
+            color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e50914;
+        }
+        .navbar nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        .navbar nav a:hover {
+            color: #e50914;
+        }
+        main {
+            padding: 20px 50px;
+        }
+        section {
+            display: none;
+            min-height: 80vh;
+        }
+        section.active {
+            display: block;
+        }
+        .hero-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+        .hero-section h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            background-color: #e50914;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #b2070a;
+        }
+        .content-row {
+            margin-top: 50px;
+        }
+        .content-row h2 {
+            color: #fff;
+            font-size: 2em;
+            border-left: 5px solid #e50914;
+            padding-left: 10px;
+        }
+        .image-gallery {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .image-gallery img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+        .disclaimer {
+            text-align: center;
+            margin-top: 50px;
+            color: #888;
+        }
+        #scan-section {
+            text-align: center;
+        }
+        .analysis-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            background-color: #222;
+            border-radius: 10px;
+        }
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .custom-file-upload {
+            border: 2px solid #e50914;
+            color: #e50914;
+            background-color: transparent;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .custom-file-upload:hover {
+            background-color: #e50914;
+            color: #fff;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        #image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .analyze-btn {
+            background-color: #e50914;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .analyze-btn:hover {
+            background-color: #b2070a;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #e50914;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin-top: 20px;
+        }
+        .results-area {
+            margin-top: 30px;
+            text-align: left;
+            width: 100%;
+        }
+        .results-area h3 {
+            border-bottom: 2px solid #e50914;
+            padding-bottom: 5px;
+        }
+        #recommendations-area ul {
+            list-style: none;
+            padding: 0;
+        }
+        #recommendations-area li {
+            background-color: #333;
+            border-left: 5px solid #e50914;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .doctor-card {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .doctor-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .contact-button {
+            background-color: #e50914;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .contact-button:hover {
+            background-color: #b2070a;
+        }
+        .hidden {
+            display: none;
+        }
+        .about-section {
+            background-color: #222;
+            padding: 40px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        .about-section h1 {
+            color: #e50914;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .about-section h2 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        .about-section p, .about-section ul {
+            color: #ccc;
+        }
+        .about-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .about-section ul li {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #e50914;
+            border-radius: 4px;
+        }
+        #all-predictions {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #333;
+            border-radius: 5px;
+        }
+        #all-predictions h4 {
+            margin-top: 0;
+            border-bottom: 1px solid #e50914;
+            padding-bottom: 5px;
+        }
+        #all-predictions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #all-predictions li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SKIN SCANNER</div>
+        <nav>
+            <a href="#" data-target="home-section">Home</a>
+            <a href="#" data-target="scan-section">Scan Skin</a>
+            <a href="#" data-target="consult-section">Consult Doctor</a>
+            <a href="#" data-target="about-section">About Project</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home-section" class="active">
+            <div class="hero-section">
+                <h1>Your Personal Skin Health Assistant</h1>
+                <p>Analyze your skin, get product recommendations, and connect with dermatologists.</p>
+                <button class="cta-button" data-target="scan-section">Start Skin Analysis</button>
+            </div>
+            <div class="content-row">
+                <h2>Explore Skin & Beauty</h2>
+                <div class="image-gallery">
+                    <img src="{{ url_for('static', filename='images/skin1.jpg') }}" alt="Skin image 1">
+                    <img src="{{ url_for('static', filename='images/product1.jpg') }}" alt="Product image 1">
+                    <img src="{{ url_for('static', filename='images/skin2.jpg') }}" alt="Skin image 2">
+                    <img src="{{ url_for('static', filename='images/product2.jpg') }}" alt="Product image 2">
+                </div>
+            </div>
+            <div class="disclaimer">
+                <p>Disclaimer: This application is for informational purposes only. It is NOT a substitute for professional medical advice.</p>
+            </div>
+        </section>
+
+        <section id="scan-section">
+            <h2>Skin Analysis</h2>
+            <p>Upload an image of your skin to get an instant analysis and product recommendations.</p>
+            <div class="analysis-container">
+                <div class="upload-area">
+                    <input type="file" id="image-upload" accept="image/*">
+                    <label for="image-upload" class="custom-file-upload">Choose File</label>
+                    <img id="image-preview" src="#" alt="Image Preview" class="hidden">
+                    <button class="analyze-btn" id="analyze-btn" style="display: none;">Analyze Skin</button>
+                    <div class="loader hidden"></div>
+                </div>
+                <div class="results-area hidden">
+                    <h3>Analysis Results</h3>
+                    <div id="prediction-result" class="result-text"></div>
+                    <div id="confidence-score" class="result-text"></div>
+                    
+                    <div id="all-predictions">
+                        <h4>All Prediction Scores</h4>
+                        <ul id="all-predictions-list"></ul>
+                    </div>
+                    
+                    <div id="recommendations-area">
+                        <h4>Recommended Products</h4>
+                        <div id="recommendations-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consult-section">
+            <h2>Find a Dermatologist</h2>
+            <p>Your results are not a substitute for professional medical advice. Please consult with a qualified dermatologist.</p>
+            <div class="doctor-grid">
+                {% for doctor in doctors %}
+                <div class="doctor-card">
+                    <img src="{{ url_for('static', filename='images/' + doctor['image_filename']) }}" alt="{{ doctor.name }}">
+                    <div class="doctor-info">
+                        <h3>{{ doctor.name }}</h3>
+                        <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+                        <p><strong>Location:</strong> {{ doctor.location }}</p>
+                        <a href="mailto:{{ doctor.email }}" class="contact-button">Email Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="about-section">
+            <div class="about-section">
+                <h1>About the Skin Condition Detector Project</h1>
+                <p>
+                    This project is an AI-powered application designed to assist in the preliminary analysis of common skin conditions. By leveraging a deep learning model, it can classify skin images and provide potential diagnoses along with personalized product recommendations.
+                </p>
+
+                <h2>How It Works</h2>
+                <p>
+                    The core of the application is a convolutional neural network (CNN) model. When a user uploads a skin image, the image is preprocessed (resized and normalized) to match the model's input requirements. The model then analyzes the image to predict the most likely skin condition. The application displays the prediction, a confidence score, and relevant product and doctor information.
+                </p>
+                
+                <h2>Technical Stack</h2>
+                <ul>
+                    <li><strong>Backend Framework:</strong> Flask (Python)</li>
+                    <li><strong>Machine Learning:</strong> TensorFlow/Keras</li>
+                    <li><strong>Frontend:</strong> HTML, CSS, JavaScript (using Jinja2 for templating)</li>
+                    <li><strong>Languages:</strong> Python, HTML, CSS, JavaScript</li>
+                </ul>
+
+                <h2>Model Training and Performance</h2>
+                <p>The model was trained on a comprehensive dataset of dermatoscopic images to ensure high accuracy.</p>
+                <ul>
+                    <li><strong>Dataset:</strong> The model was trained using the HAM10000 dataset, which contains 10,015 dermatoscopic images.</li>
+                    <li><strong>Classes/Diseases Detected:</strong> The model is capable of classifying the following six common skin diseases:
+                        <ul>
+                            <li>Actinic Keratoses (akiec)</li>
+                            <li>Basal Cell Carcinoma (bcc)</li>
+                            <li>Benign Keratosis (bkl)</li>
+                            <li>Dermatofibroma (df)</li>
+                            <li>Melanocytic Nevi (nv)</li>
+                            <li>Vascular Lesions (vasc)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Number of Images Per Disease:</strong> The dataset is structured as follows:
+                        <ul>
+                            <li>akiec: 327 images</li>
+                            <li>bcc: 514 images</li>
+                            <li>bkl: 1099 images</li>
+                            <li>df: 115 images</li>
+                            <li>nv: 6705 images</li>
+                            <li>vasc: 142 images</li>
+                        </ul>
+                    </li>
+                    <li><strong>Image Specifications:</strong> All images were resized to 128x128 pixels for uniform model input.</li>
+                    <li><strong>Model Accuracy:</strong> The model achieved a validation accuracy of approximately 80% on the test dataset.</li>
+                    <li><strong>Efficiency:</strong> The model provides a prediction in under a second, making it efficient for real-time use.</li>
+                </ul>
+
+                <h2>What's Special About This Project?</h2>
+                <p>
+                    This project goes beyond a simple classification tool by integrating a full-stack web application. The combination of a powerful deep learning model with a user-friendly interface allows for seamless skin analysis. It also provides practical value by recommending relevant products and connecting users to qualified dermatologists, making it a comprehensive first-step resource for skin health.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('main section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.target.getAttribute('data-target');
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            const imageUpload = document.getElementById('image-upload');
+            const customFileLabel = document.querySelector('.custom-file-upload');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const imagePreview = document.getElementById('image-preview');
+            const loader = document.querySelector('.loader');
+            const resultsArea = document.querySelector('.results-area');
+
+            imageUpload.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    customFileLabel.textContent = file.name;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                        analyzeBtn.style.display = 'block';
+                        resultsArea.classList.add('hidden');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            analyzeBtn.addEventListener('click', async function() {
+                const formData = new FormData();
+                const file = imageUpload.files[0];
+                
+                if (!file) return;
+
+                formData.append('file', file);
+                
+                loader.classList.remove('hidden');
+                analyzeBtn.style.display = 'none';
+                
+                try {
+                    const response = await fetch('/predict', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    
+                    loader.classList.add('hidden');
+                    resultsArea.classList.remove('hidden');
+                    
+                    if (data.error) {
+                        document.getElementById('prediction-result').textContent = `Error: ${data.error}`;
+                        document.getElementById('confidence-score').textContent = '';
+                        document.getElementById('recommendations-list').innerHTML = '';
+                    } else {
+                        document.getElementById('prediction-result').innerHTML = `Predicted Condition: <strong>${data.prediction}</strong>`;
+                        document.getElementById('confidence-score').textContent = `Confidence: ${Math.round(data.confidence * 100)}%`;
+                        
+                        const allPredictionsList = document.getElementById('all-predictions-list');
+                        allPredictionsList.innerHTML = '';
+                        for (const [key, value] of Object.entries(data.all_predictions)) {
+                            const li = document.createElement('li');
+                            li.innerHTML = `<strong>${key.toUpperCase()}:</strong> ${Math.round(value * 100)}%`;
+                            allPredictionsList.appendChild(li);
+                        }
+
+                        const recommendationsList = document.getElementById('recommendations-list');
+                        recommendationsList.innerHTML = '';
+                        
+                        if (data.recommendations.length > 0) {
+                            const ul = document.createElement('ul');
+                            data.recommendations.forEach(product => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `<strong>${product.name}</strong>: ${product.description} <a href="${product.link}" target="_blank">Shop Now</a>`;
+                                ul.appendChild(li);
+                            });
+                            recommendationsList.appendChild(ul);
+                        } else {
+                            recommendationsList.innerHTML += '<p>No specific recommendations available for this condition.</p>';
+                        }
+                    }
+                } catch (error) {
+                    loader.classList.add('hidden');
+                    resultsArea.classList.remove('hidden');
+                    document.getElementById('prediction-result').textContent = 'An error occurred during analysis.';
+                    document.getElementById('confidence-score').textContent = '';
+                    document.getElementById('recommendations-list').innerHTML = '';
+                    console.error('Error:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

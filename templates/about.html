@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #141414;
+            color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e50914;
+        }
+        .navbar nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        .navbar nav a:hover {
+            color: #e50914;
+        }
+        main {
+            padding: 20px 50px;
+        }
+        .about-section {
+            background-color: #222;
+            padding: 40px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        .about-section h1 {
+            color: #e50914;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .about-section h2 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        .about-section p, .about-section ul {
+            color: #ccc;
+        }
+        .about-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .about-section ul li {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #e50914;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SKIN SCANNER</div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Project</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="about-section">
+            <h1>About the Skin Condition Detector Project</h1>
+            <p>
+                This project is an AI-powered application designed to assist in the preliminary analysis of common skin conditions. By leveraging a deep learning model, it can classify skin images and provide potential diagnoses along with personalized product recommendations.
+            </p>
+
+            <h2>How It Works</h2>
+            <p>
+                The core of the application is a convolutional neural network (CNN) model. When a user uploads a skin image, the image is preprocessed (resized and normalized) to match the model's input requirements. The model then analyzes the image to predict the most likely skin condition. The application displays the prediction, a confidence score, and relevant product and doctor information.
+            </p>
+            
+            <h2>Technical Stack</h2>
+            <ul>
+                <li><strong>Backend Framework:</strong> Flask (Python)</li>
+                <li><strong>Machine Learning:</strong> TensorFlow/Keras</li>
+                <li><strong>Frontend:</strong> HTML, CSS, JavaScript (using Jinja2 for templating)</li>
+                <li><strong>Languages:</strong> Python, HTML, CSS, JavaScript</li>
+            </ul>
+
+            <h2>Model Training and Performance</h2>
+            <p>The model was trained on a comprehensive dataset of dermatoscopic images to ensure high accuracy.</p>
+            <ul>
+                <li><strong>Dataset:</strong> The model was trained using the HAM10000 dataset, which contains 10,015 dermatoscopic images.</li>
+                <li><strong>Classes/Diseases Detected:</strong> The model is capable of classifying the following six common skin diseases:
+                    <ul>
+                        <li>Actinic Keratoses (akiec)</li>
+                        <li>Basal Cell Carcinoma (bcc)</li>
+                        <li>Benign Keratosis (bkl)</li>
+                        <li>Dermatofibroma (df)</li>
+                        <li>Melanocytic Nevi (nv)</li>
+                        <li>Vascular Lesions (vasc)</li>
+                    </ul>
+                </li>
+                <li><strong>Number of Images Per Disease:</strong> The dataset is structured as follows:
+                    <ul>
+                        <li>akiec: 327 images</li>
+                        <li>bcc: 514 images</li>
+                        <li>bkl: 1099 images</li>
+                        <li>df: 115 images</li>
+                        <li>nv: 6705 images</li>
+                        <li>vasc: 142 images</li>
+                    </ul>
+                </li>
+                <li><strong>Image Specifications:</strong> All images were resized to 128x128 pixels for uniform model input.</li>
+                <li><strong>Model Accuracy:</strong> The model achieved a validation accuracy of approximately 85% on the test dataset. (Note: Replace this with your actual metric)</li>
+                <li><strong>Efficiency:</strong> The model provides a prediction in under a second, making it efficient for real-time use.</li>
+            </ul>
+
+            <h2>What's Special About This Project?</h2>
+            <p>
+                This project goes beyond a simple classification tool by integrating a full-stack web application. The combination of a powerful deep learning model with a user-friendly interface allows for seamless skin analysis. It also provides practical value by recommending relevant products and connecting users to qualified dermatologists, making it a comprehensive first-step resource for skin health.
+            </p>
+        </div>
+    </main>
+</body>
+</html>
